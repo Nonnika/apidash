@@ -62,28 +62,18 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build macOS app (release)
-        run: flutter build macos --release
-
-      - name: Codesign and package
+      - name: Build, sign, and package macOS artifacts
         run: |
-          set -euo pipefail
-          APP=$(find build/macos/Build/Products/Release -maxdepth 1 -name '*.app' -print -quit)
-          echo "APP=$APP"
-          test -n "$APP"
-          lipo -archs "$APP/Contents/MacOS/"* || true
-          codesign --force --deep --sign - "$APP"
-          codesign --verify --deep --strict --verbose=2 "$APP" || true
-          VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}' | tr -d '"' | cut -d+ -f1)
-          mkdir -p dist
-          ditto -c -k --sequesterRsrc --keepParent "$APP" "dist/API-Dash-${VERSION}-macos.zip"
-          hdiutil create -volname "API Dash" -srcfolder "$APP" -ov -format UDZO "dist/API-Dash-${VERSION}-macos.dmg"
+          ./scripts/package_macos_dmg.sh --zip
           ls -lh dist
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: apidash-macos
-          path: dist/*
+          path: |
+            dist/*.dmg
+            dist/*.zip
+            dist/*.sha256
           if-no-files-found: error
           retention-days: 14

@@ -49,6 +49,8 @@ The current `main` branch supports:
 | `lib/dashbot/` | Dashbot UI, chat state, prompts, actions, OpenAPI/cURL apply flows |
 | `lib/terminal/` | Terminal/log data models and terminal widgets |
 | `packages/` | Workspace packages shared by the app |
+| `scripts/` | Human-facing build/packaging scripts (e.g. `package_macos_dmg.sh`) |
+| `dist/` | Ignored local build artifacts: macOS app, DMG, zip, checksums |
 | `test/` | Root app unit and widget tests |
 | `integration_test/` | Desktop/mobile integration tests |
 | `doc/dev_guide/` | Contributor-facing setup, testing, architecture, and extension guides |
@@ -112,6 +114,14 @@ Code generation:
 ```bash
 melos build-gen
 dart run build_runner build --delete-conflicting-outputs
+```
+
+macOS packaging (outputs to `dist/`):
+
+```bash
+./scripts/package_macos_dmg.sh          # build + ad-hoc sign + DMG
+./scripts/package_macos_dmg.sh --zip    # also create a .zip archive
+./scripts/package_macos_dmg.sh --skip-build
 ```
 
 Run locally:

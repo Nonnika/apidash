@@ -15,7 +15,24 @@
 
 ## macOS
 
-[Packaging and Distributing Flutter Desktop Apps: Creating macOS .app & .dmg](https://medium.com/@fluttergems/packaging-and-distributing-flutter-desktop-apps-the-missing-guide-part-1-macos-b36438269285)
+Use the repo script to build, ad-hoc sign, and package the app in one step:
+
+```bash
+./scripts/package_macos_dmg.sh          # build + sign + DMG
+./scripts/package_macos_dmg.sh --zip    # also create a .zip archive
+./scripts/package_macos_dmg.sh --skip-build
+```
+
+Artifacts are written to `dist/`:
+
+- `dist/API Dash.app`
+- `dist/API-Dash-<version>-macos.dmg`
+- `dist/API-Dash-<version>-macos.dmg.sha256`
+- `dist/README.txt`
+
+The DMG contains the app plus an `Applications` shortcut for drag-to-install. The signature is ad-hoc, not notarized, so first launch needs right-click → Open or clearing the quarantine attribute.
+
+For background, see [Packaging and Distributing Flutter Desktop Apps: Creating macOS .app & .dmg](https://medium.com/@fluttergems/packaging-and-distributing-flutter-desktop-apps-the-missing-guide-part-1-macos-b36438269285).
 
 ## Linux Debian (.deb) & RPM (.rpm)
 

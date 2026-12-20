@@ -68,6 +68,25 @@ API Dash can be downloaded from the links below:
     </tbody>
 </table>
 
+## Local Build Artifacts (macOS)
+
+Built deliverables live in `dist/` so you can run or share the app without digging through `build/`:
+
+| Artifact | Purpose |
+| --- | --- |
+| `dist/API-Dash-<version>-macos.dmg` | Drag-to-install disk image (universal: Apple Silicon & Intel) |
+| `dist/API Dash.app` | Ready-to-run local app bundle |
+| `dist/*.sha256` | Checksums for the packaged files |
+
+Build everything with one command from the repo root:
+
+```bash
+./scripts/package_macos_dmg.sh          # build + ad-hoc sign + DMG
+./scripts/package_macos_dmg.sh --zip    # also create a .zip archive
+```
+
+The build is ad-hoc signed, not notarized. On first launch, right-click `API Dash.app` and choose **Open**, or run `xattr -dr com.apple.quarantine "/Applications/API Dash.app"`.
+
 ## List of Features
 
 | API Type | Supported |

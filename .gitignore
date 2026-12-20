@@ -65,3 +65,6 @@ installers/*
 # Testing Files & Folders
 test-hive-storage
 /logs
+
+# Local build artifacts (DMG, app bundles, checksums)
+/dist/
